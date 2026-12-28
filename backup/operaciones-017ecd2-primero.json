@@ -1,0 +1,196 @@
+{
+  "bush": [
+    {
+      "country": "Afganistán",
+      "operation": "Guerra en Afganistán",
+      "years": "2001-2022"
+    },
+    {
+      "country": "Afganistán",
+      "operation": "Operación Libertad Duradera Fase 1",
+      "years": "2001-2003"
+    },
+    {
+      "country": "Filipinas",
+      "operation": "Operación Águila Libre",
+      "years": "2002"
+    },
+    {
+      "country": "Pakistán",
+      "operation": "Asistencia de EEUU a Pakistán",
+      "years": "2002-2005"
+    },
+    {
+      "country": "Yibuti",
+      "operation": "Operación Libertad Duradera - Cuerno de África",
+      "years": "2002-2006"
+    },
+    {
+      "country": "Irak",
+      "operation": "Operación Libertad Iraquí",
+      "years": "2003-2011"
+    },
+    {
+      "country": "Etiopía",
+      "operation": "Operación Libertad Duradera - Cuerno de África",
+      "years": "2003-2015"
+    },
+    {
+      "country": "Siria",
+      "operation": "Choque fronterizo con Siria",
+      "years": "2004"
+    },
+    {
+      "country": "Kenia",
+      "operation": "Operación Libertad Duradera - Cuerno de África",
+      "years": "2004-presente"
+    },
+    {
+      "country": "Siria",
+      "operation": "Choques fronterizos con Irak",
+      "years": "2005"
+    },
+    {
+      "country": "Pakistán",
+      "operation": "Ataques con drones en Pakistán",
+      "years": "2005"
+    },
+    {
+      "country": "Pakistán",
+      "operation": "Ataques con drones en Waziristán",
+      "years": "2005-2006"
+    },
+    {
+      "country": "Yemen",
+      "operation": "Misión antiterrorista/drones",
+      "years": "2005-presente"
+    },
+    {
+      "country": "Somalia",
+      "operation": "Apoyo a AMISOM",
+      "years": "2006-2008"
+    },
+    {
+      "country": "Pakistán",
+      "operation": "Ataques con drones (campaña)",
+      "years": "2006-2010"
+    },
+    {
+      "country": "Somalia",
+      "operation": "Ataque a base de Al-Qaeda",
+      "years": "2008"
+    },
+    {
+      "country": "Siria",
+      "operation": "Redada de Abu Kamal",
+      "years": "2008"
+    },
+    {
+      "country": "Pakistán",
+      "operation": "Violación del espacio aéreo",
+      "years": "2008"
+    },
+    {
+      "country": "Pakistán",
+      "operation": "Ataques con drones en Waziristán (cont.)",
+      "years": "2008-2009"
+    }
+  ],
+  "obama": [
+    {
+      "country": "Yemen",
+      "operation": "Ataques con misiles de crucero Al-Majalah",
+      "years": "2009"
+    },
+    {
+      "country": "Pakistán",
+      "operation": "Choque fronterizo",
+      "years": "2010"
+    },
+    {
+      "country": "Libia",
+      "operation": "Operación Amanecer de la Odisea",
+      "years": "2011"
+    },
+    {
+      "country": "Somalia",
+      "operation": "Misión de rescate de rehenes",
+      "years": "2012"
+    },
+    {
+      "country": "Nigeria",
+      "operation": "Operación Escudo de Junípero",
+      "years": "2013-presente"
+    },
+    {
+      "country": "Siria",
+      "operation": "Intervención en guerra civil siria",
+      "years": "2014-2019"
+    },
+    {
+      "country": "Irak",
+      "operation": "Operación Determinación Inherente",
+      "years": "2014-presente"
+    },
+    {
+      "country": "Afganistán",
+      "operation": "Operación Centinela de la Libertad",
+      "years": "2015-presente"
+    },
+    {
+      "country": "Yemen",
+      "operation": "Ataques con misiles de crucero",
+      "years": "2016"
+    }
+  ],
+  "trump1": [
+    {
+      "country": "Irak",
+      "operation": "Protección de Embajada de Bagdad tras ataques con misiles a milicias",
+      "years": "2019-2020"
+    }
+  ],
+  "biden": [],
+  "trump2": [
+    {
+      "country": "Venezuela",
+      "operation": "Operación contra Maduro",
+      "years": "2026"
+    },
+    {
+      "country": "Irán",
+      "operation": "Ataque a infraestructuras críticas de Irán",
+      "years": "2025"
+    },
+    {
+      "country": "Irán",
+      "operation": "Guerra contra Irán",
+      "years": "2026"
+    },
+    {
+      "country": "Siria",
+      "operation": "Operación contra ISIS",
+      "years": "2025-2026"
+    },
+    {
+      "country": "Nigeria",
+      "operation": "Operación contra ISIS",
+      "years": "2025"
+    },
+    {
+      "country": "Somalia",
+      "operation": "Operación contra el terrorismo",
+      "years": "2025"
+    },
+    {
+      "country": "Irak",
+      "operation": "Operación contra ISIS",
+      "years": "2025"
+    },
+    {
+      "country": "Yemen",
+      "operation": "Operation contra hutíes",
+      "years": "2025"
+    }
+  ]
+}

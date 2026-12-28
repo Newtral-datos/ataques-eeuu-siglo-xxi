@@ -1,0 +1,6 @@
+Añadidas entre 017ecd2 (3 mar 15:11) y 1bdfcb4 (3 mar 15:20):
+  + biden|Siria|Operación en Siria|2022
+  + biden|Afganistán|Ataque con drones|2022
+  + biden|Irak|Ataques a grupos pro iraníes|2023
+  + biden|Somalia|Operación contra el terrorismo|2023
+  + biden|Yemen|Ataques aéreos contra los hutíes|2024

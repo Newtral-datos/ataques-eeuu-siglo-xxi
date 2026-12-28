@@ -1,140 +1,158 @@
 <script lang="ts">
-  import { presidents, partyColors } from '$lib/data/presidents';
+  import { presidents, partyColors, shortPeriod } from '$lib/data/presidents';
 
-  const data = presidents
-    .filter(p => p.id !== 'trump1')
-    .map(p => ({
-      name: p.name,
-      period: p.period,
-      count: p.countries.length,
-      color: partyColors[p.party].fill
-    }))
-    .sort((a, b) => b.count - a.count);
+  interface Props {
+    selectedId: string;
+  }
 
-  const maxCount = Math.max(...data.map(d => d.count));
+  let { selectedId = $bindable() }: Props = $props();
+
+  // Chronological, not ranked: the order is the point — it reads as a sequence
+  // of administrations, and the ranking is still legible from the bar lengths.
+  const data = presidents.map((p) => ({
+    id: p.id,
+    name: p.shortName,
+    period: shortPeriod(p.period),
+    count: p.countries.length,
+    colors: partyColors[p.party]
+  }));
+
+  const maxCount = Math.max(...data.map((d) => d.count));
 </script>
 
-<div class="chart-container">
-  <h3>Países con intervenciones por presidente</h3>
-  <div class="chart">
-    {#each data as item}
-      <div class="bar-row">
-        <div class="label">
-          <span class="name">{item.name}</span>
-          <span class="period">{item.period}</span>
-        </div>
-        <div class="bar-container">
-          <div
-            class="bar"
-            style="width: {(item.count / maxCount) * 100}%; background: {item.color}"
-          >
-            <span class="count">{item.count}</span>
-          </div>
-        </div>
-      </div>
+<section class="chart">
+  <h2 class="eyebrow">Países atacados por mandato</h2>
+
+  <ol>
+    {#each data as item (item.id)}
+      {@const selected = selectedId === item.id}
+      <li>
+        <button
+          class="bar-row"
+          class:selected
+          style="--party: {item.colors.fill}; --party-text: {item.colors.text}"
+          aria-pressed={selected}
+          onclick={() => (selectedId = item.id)}
+        >
+          <span class="label">
+            <span class="name">{item.name}</span>
+            <span class="period">{item.period}</span>
+          </span>
+          <span class="track">
+            <span class="bar" style="width: {(item.count / maxCount) * 100}%"></span>
+          </span>
+          <span class="count">{item.count}</span>
+        </button>
+      </li>
     {/each}
-  </div>
-</div>
+  </ol>
+</section>
 
 <style>
-  .chart-container {
-    width: 100%;
-    max-width: 960px;
-    margin: 2rem auto 0;
-    padding: 1.5rem;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    box-sizing: border-box;
-  }
-
-  h3 {
-    text-align: center;
-    color: #1e293b;
-    font-size: 1.1rem;
-    margin: 0 0 1.5rem;
-    font-weight: 600;
-  }
-
   .chart {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 0.9rem;
+  }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li + li {
+    border-top: 1px solid var(--rule);
   }
 
   .bar-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: 7.5rem 1fr 2rem;
     align-items: center;
-    gap: 1rem;
+    gap: 0.9rem;
+    width: 100%;
+    padding: 0.55rem 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
   }
 
-  .label {
-    width: 140px;
-    flex-shrink: 0;
-    text-align: right;
+  .bar-row:hover .bar,
+  .bar-row.selected .bar {
+    opacity: 1;
   }
 
   .name {
     display: block;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: #1e293b;
+    font-size: 0.88rem;
+    font-weight: 650;
+    letter-spacing: -0.012em;
+  }
+
+  .bar-row.selected .name {
+    color: var(--party-text);
   }
 
   .period {
     display: block;
-    font-size: 0.7rem;
-    color: #64748b;
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    /* "2025-actualidad" otherwise breaks at the hyphen and heightens the row. */
+    white-space: nowrap;
   }
 
-  .bar-container {
-    flex: 1;
-    height: 32px;
-    background: #f1f5f9;
-    border-radius: 4px;
-    overflow: hidden;
+  .track {
+    display: block;
+    height: 0.65rem;
   }
 
   .bar {
+    display: block;
     height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding-right: 8px;
-    border-radius: 4px;
-    min-width: 30px;
-    transition: width 0.3s ease;
+    background: var(--party);
+    opacity: 0.6;
+    transition: opacity 0.15s ease, width 0.3s ease;
   }
 
   .count {
-    color: white;
-    font-size: 0.875rem;
-    font-weight: 700;
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--muted);
   }
 
-  @media (max-width: 640px) {
-    .chart-container {
-      padding: 1rem;
-    }
+  .bar-row.selected .count {
+    color: var(--party-text);
+  }
 
-    .label {
-      width: 100px;
+  @media (max-width: 700px) {
+    .bar-row {
+      grid-template-columns: 5.5rem 1fr 1.6rem;
+      gap: 0.6rem;
     }
 
     .name {
-      font-size: 0.75rem;
-    }
-
-    .period {
-      font-size: 0.6rem;
-    }
-
-    .bar-container {
-      height: 26px;
+      font-size: 0.8rem;
     }
 
     .count {
-      font-size: 0.75rem;
+      font-size: 0.85rem;
     }
   }
 </style>

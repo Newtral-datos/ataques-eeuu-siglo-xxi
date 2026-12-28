@@ -1,150 +1,185 @@
 <script lang="ts">
-  import { partyColors, type President } from '$lib/data/presidents';
+  import { partyColors, shortPeriod, type President } from '$lib/data/presidents';
 
-  export let presidents: President[];
-  export let selectedId: string | null = null;
-
-  function handleSelect(id: string) {
-    selectedId = selectedId === id ? null : id;
+  interface Props {
+    presidents: President[];
+    selectedId: string;
   }
 
-  function handleKeydown(event: KeyboardEvent, id: string) {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      handleSelect(id);
-    }
-  }
+  let { presidents, selectedId = $bindable() }: Props = $props();
 
-  function getPartyColor(president: President) {
-    return partyColors[president.party].fill;
+  /** Left/right arrows walk the mandates in chronological order. */
+  function handleKeydown(event: KeyboardEvent, index: number) {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    const step = event.key === 'ArrowRight' ? 1 : -1;
+    const next = Math.max(0, Math.min(presidents.length - 1, index + step));
+    selectedId = presidents[next].id;
+    // closest('.row'), not parentElement: the button's parent is its .slot.
+    const current = event.currentTarget as HTMLElement;
+    current.closest('.row')?.children[next]?.querySelector('button')?.focus();
   }
 </script>
 
-<div class="selector-container">
-  <h2>Selecciona un presidente</h2>
-  <div class="presidents-grid">
-    {#each presidents as president}
-      {@const color = getPartyColor(president)}
-      {@const isSelected = selectedId === president.id}
-      <button
-        class="president-card"
-        class:selected={isSelected}
-        style={isSelected ? `border-color: ${color}; --party-color: ${color}` : ''}
-        on:click={() => handleSelect(president.id)}
-        on:keydown={(e) => handleKeydown(e, president.id)}
-        aria-pressed={isSelected}
-      >
-        <div class="image-wrapper">
-          <img src={president.image} alt={president.name} loading="lazy" />
-        </div>
-        <div class="president-info">
-          <span class="name">{president.name}</span>
-          <span class="period">{president.period}</span>
-        </div>
-      </button>
+<div class="selector">
+  <h2 class="eyebrow">Mandato</h2>
+
+  <div class="row" role="group" aria-label="Elige un mandato presidencial">
+    {#each presidents as president, i (president.id)}
+      {@const selected = selectedId === president.id}
+      {@const colors = partyColors[president.party]}
+      <div class="slot">
+        <button
+          class="card"
+          class:selected
+          style="--party: {colors.fill}; --party-text: {colors.text}"
+          aria-pressed={selected}
+          onclick={() => (selectedId = president.id)}
+          onkeydown={(e) => handleKeydown(e, i)}
+        >
+          <img
+            class="portrait"
+            src={president.image}
+            alt=""
+            width="96"
+            height="96"
+            loading="lazy"
+          />
+          <span class="name">{president.shortName}</span>
+          <span class="period">{shortPeriod(president.period)}</span>
+        </button>
+      </div>
     {/each}
   </div>
 </div>
 
 <style>
-  .selector-container {
+  .selector {
+    margin-bottom: 1.75rem;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 0.6rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border-block: 1px solid var(--rule);
+  }
+
+  .slot {
+    background: var(--paper);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
     width: 100%;
-    max-width: 960px;
-    margin: 0 auto 2rem;
-  }
-
-  h2 {
-    text-align: center;
-    color: #1f2937;
-    font-size: 1.25rem;
-    margin-bottom: 1.5rem;
-    font-weight: 600;
-  }
-
-  .presidents-grid {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .president-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0.75rem;
-    border: 3px solid transparent;
-    border-radius: 12px;
-    background: white;
+    padding: 0.7rem 0.7rem 0.75rem;
+    border: 0;
+    /* The selected state is a thick party-coloured rule along the bottom. */
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    font: inherit;
+    text-align: left;
     cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-    min-width: 120px;
+    transition: background 0.15s ease, border-color 0.15s ease;
   }
 
-  .president-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  .card:hover {
+    background: var(--paper-raised);
   }
 
-  .president-card.selected {
-    background: #f8fafc;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  }
-
-  .image-wrapper {
-    width: 80px;
-    height: 80px;
-    overflow: hidden;
-    margin-bottom: -0.5rem;
-  }
-
-  img {
-    width: 80%;
-    height: 80%;
+  .portrait {
+    width: 100%;
+    /* height:auto is load-bearing: the width/height attributes are
+       presentational hints that otherwise pin the image to 96px tall. */
+    height: auto;
+    aspect-ratio: 1;
     object-fit: cover;
-  }
-
-  .president-info {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    object-position: top center;
+    /* Unselected portraits sit back; selecting brings the face forward. */
+    filter: grayscale(1) contrast(1.05);
+    opacity: 0.55;
+    transition: filter 0.2s ease, opacity 0.2s ease;
   }
 
   .name {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: #1f2937;
+    margin-top: 0.55rem;
+    font-size: 0.88rem;
+    font-weight: 650;
+    letter-spacing: -0.012em;
+    color: var(--ink);
   }
 
   .period {
-    font-size: 0.75rem;
-    color: #6b7280;
-    margin-top: 2px;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    /* "2025-actualidad" otherwise breaks at the hyphen and heightens the card. */
+    white-space: nowrap;
   }
 
-  @media (max-width: 640px) {
-    .presidents-grid {
-      gap: 0.5rem;
-    }
+  .card:hover .portrait,
+  .card.selected .portrait {
+    filter: grayscale(0) contrast(1);
+    opacity: 1;
+  }
 
-    .president-card {
-      min-width: 100px;
-      padding: 0.5rem;
-    }
+  .card.selected {
+    background: var(--paper-raised);
+    border-bottom-color: var(--party);
+  }
 
-    .image-wrapper {
-      width: 60px;
-      height: 60px;
+  .card.selected .name {
+    color: var(--party-text);
+  }
+
+  @media (max-width: 700px) {
+    /*
+     * The five mandates stay on one row: scrolling hid the current government
+     * off the right edge, which is the card most readers are looking for. The
+     * portrait absorbs the squeeze; the labels only shrink as far as "Trump II"
+     * and "2025-hoy" can still be read.
+     */
+    .card {
+      padding: 0.3rem 0.25rem 0.4rem;
+      align-items: center;
+      text-align: center;
     }
 
     .name {
-      font-size: 0.75rem;
+      font-size: 0.68rem;
+      margin-top: 0.3rem;
+      letter-spacing: -0.02em;
     }
 
     .period {
-      font-size: 0.65rem;
+      font-size: 0.52rem;
+      letter-spacing: 0;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .name {
+      font-size: 0.62rem;
+    }
+
+    .period {
+      font-size: 0.48rem;
     }
   }
 </style>

@@ -36,6 +36,6 @@ declare module "$app/types" {
 		};
 		Pathname(): "/";
 		ResolvedPathname(): `${"" | `/${string}`}${ReturnType<AppTypes['Pathname']>}`;
-		Asset(): "/robots.txt" | "/world.json" | string & {};
+		Asset(): "/.nojekyll" | "/robots.txt" | "/world.json" | string & {};
 	}
 }
